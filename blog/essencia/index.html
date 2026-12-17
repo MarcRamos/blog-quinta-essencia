@@ -1,0 +1,78 @@
+﻿<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="../../favicon_io/favicon.ico">
+    <title>Blog La Quinta EssÃ¨ncia - El Ãrbol de las Flores Negras</title>
+    <meta name="description" content="Descubre el proceso de creaciÃ³n del juego de mesa La Quinta EssÃ¨ncia, ambientado en el mundo de la trilogÃ­a El Ãrbol de las Flores Negras.">
+    <script>!function(){var t=localStorage.getItem('theme-preference');if(t==='dark')document.documentElement.setAttribute('data-theme','dark');else if(t==='light')document.documentElement.setAttribute('data-theme','light');else if(window.matchMedia('(prefers-color-scheme:dark)').matches)document.documentElement.setAttribute('data-theme','dark')}();</script>
+    <link rel="stylesheet" href="../../assets/css/style.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@300;400;600&display=optional" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@300;400;600&display=optional" rel="stylesheet"></noscript>
+</head>
+<body class="blog-list-page" data-blog="essencia">
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-links">
+                <a href="../..">â† Inicio</a>
+                <a href="../../blog/disco/">Blog Disco</a>
+            </div>
+            <button id="theme-toggle" class="theme-toggle" aria-label="Tema: Auto" title="Tema: Auto (clic para cambiar)"></button>
+            <span id="theme-label" class="theme-label">Auto</span>
+        </div>
+    </nav>
+
+    <div class="banner-prologo">
+        <div class="banner-prologo__contenido">
+            <div class="banner-prologo__texto">
+            <h2 class="banner-prologo__titulo">
+                <span class="banner-prologo__icono">âš—ï¸</span> 
+                La Quinta EssÃ¨ncia
+            </h2>
+            <p class="banner-prologo__descripcion">
+                Descobreix la histÃ²ria de la mestra Elyria i l'inici de l'aventura dels alquimistes!
+            </p>
+            </div>
+            <div class="banner-prologo__accion">
+            <a href="https://marcramos.github.io/proleg-interactiu/" class="banner-prologo__boton" aria-label="Accedir al prÃ²leg interactiu" target="_blank" rel="noopener noreferrer">
+                Accedir al prÃ²leg interactiu <span class="banner-prologo__flecha">â†’</span>
+            </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="blog-layout">
+        
+        <aside class="blog-sidebar">
+            <h2 class="sidebar-title">âš—ï¸ Navegar pel blog</h2>
+            <div id="blog-nav"></div>
+        </aside>
+
+        <main class="blog-main">
+            <section class="blog-list-section">
+                <div class="container">
+                    <header>
+                        <p class="blog-description">Segueix el procÃ©s creatiu del joc de taula.</p>
+                        <h1 class="section-title">ðŸ”¥ La Quinta EssÃ¨ncia</h1>
+                    </header>
+                    <!-- Lista dinÃ¡mica de artÃ­culos -->
+                    <div id="blog-list"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>Â© <span id="current-year"></span> Marc Ramos Bruach</p>
+        </div>
+    </footer>
+
+    <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).catch(()=>{})}</script>
+    <script src="../../assets/js/theme.js" defer></script>
+    <script src="../../assets/js/blog-data.js" defer></script>
+    <script src="../../assets/js/blog-manager.js" defer></script>
+    <script>document.addEventListener('DOMContentLoaded',function(){var e=document.getElementById('current-year');e&&(e.textContent=new Date().getFullYear())});</script>
+</body>
+</html>

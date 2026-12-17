@@ -1,0 +1,25 @@
+---
+layout: base.njk
+---
+
+<article class="blog-article">
+    <div class="container">
+        <header class="article-header">
+            <span class="article-category">{{ category }}</span>
+            <h1 class="article-title">{{ title }}</h1>
+            <time class="article-date" datetime="{{ page.date | htmlDateString }}">{{ page.date | readableDate }}</time>
+        </header>
+        <div class="article-content">
+            {{ content | safe }}
+        </div>
+        <div class="cta-compra" style="display: none; margin-top: 2rem; padding: 1.5rem; background: var(--dark-slate); border: 1px solid var(--mystic-purple); border-radius: 8px; text-align: center;">
+            <h3 style="color: var(--pure-white); margin-top: 0; font-family: Cinzel, serif;">¿Te gustó este mundo?</h3>
+            <p style="color: var(--smoke-gray); margin-bottom: 1rem;">Descubre los libros de la trilogía El Árbol de las Flores Negras.</p>
+            <a href="#" class="buy-link" style="display: inline-block; margin: 0.4rem; padding: 0.6rem 1.2rem; background: rgb(var(--crimson-rgb)); color: var(--pure-white); text-decoration: none; border-radius: 4px; font-family: Montserrat, sans-serif;">Comprar en Amazon</a>
+            <a href="#" class="buy-link" style="display: inline-block; margin: 0.4rem; padding: 0.6rem 1.2rem; background: var(--mystic-purple); color: var(--pure-white); text-decoration: none; border-radius: 4px; font-family: Montserrat, sans-serif;">Comprar directo</a>
+        </div>
+        <footer class="article-footer">
+            <a href="{{ backLink or ('../../' ~ blog) }}" class="btn-back">← Volver al blog</a>
+        </footer>
+    </div>
+</article>

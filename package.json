@@ -1,0 +1,17 @@
+﻿{
+    "name":  "blog-quinta-essencia",
+    "version":  "1.0.0",
+    "description":  "Blog de La Quinta Essència (joc de taula) d\u0027El Árbol de las Flores Negras",
+    "type":  "module",
+    "scripts":  {
+                    "build":  "eleventy",
+                    "serve":  "eleventy --serve",
+                    "start":  "eleventy --serve"
+                },
+    "devDependencies":  {
+                            "@11ty/eleventy":  "^3.1.6"
+                        },
+    "dependencies":  {
+                         "luxon":  "^3.7.2"
+                     }
+}
