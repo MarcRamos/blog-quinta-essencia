@@ -49,7 +49,7 @@ var articulosEssencia = [
         "titulo": "Pròleg del joc",
         "fecha": "2026-06-01",
         "url": "/blog/essencia/posts/essencia-06-2026-1.html",
-        "categoria": "Historia",
-        "resumen": "Un petit esquirol s'enfila al damunt d'una pila de llibres. Va vestit amb una jaqueta negre sense mànigues i botonada."
+        "categoria": "Història",
+        "resumen": "Un petit esquirol s'enfila al damunt d'una pila de llibres. Va vestit amb una jaqueta negra sense mànigues i botonada."
     }
 ];

@@ -9,8 +9,8 @@ Blog del desenvolupament del joc de taula *La Quinta Essència*, inspirat en la 
 
 ```bash
 npm install
-npm run serve   # servidor local amb recàrrega
-npm run build   # genera _site/
+npm run serve # servidor local amb recàrrega
+npm run build # genera _site/
 ```
 
 ## Estructura

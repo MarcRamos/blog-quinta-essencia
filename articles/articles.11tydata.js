@@ -1,6 +1,6 @@
 export default {
   layout: "post.njk",
-  eleventyComputed: {    permalink: (data) => {
+  eleventyComputed: { permalink: (data) => {
       const blog = data.blog || 'essencia';
       const date = data.page.date instanceof Date ? data.page.date : new Date(data.page.date);
       // Los artículos migrados desde blog/*.html conservan su índice histórico
