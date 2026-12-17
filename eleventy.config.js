@@ -53,11 +53,11 @@ export default function(eleventyConfig) {
             break;
           }
         }
-        const url = (p.url || '').replace(/^\/blog\/[^/]+\//, '');
+        const url = p.url || '';
         return {
           titulo: p.data.title,
           fecha: p.date instanceof Date ? p.date.toISOString().slice(0, 10) : String(p.data.date),
-          url: url || (p.url || ''),
+          url,
           categoria: p.data.category || 'General',
           resumen: resumen,
         };
