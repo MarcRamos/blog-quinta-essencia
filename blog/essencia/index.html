@@ -6,35 +6,104 @@
     <link rel="icon" type="image/x-icon" href="../../favicon_io/favicon.ico">
     <title>Blog de La Quinta Essència - El Árbol de las Flores Negras</title>
     <meta name="description" content="Segueix el desenvolupament de La Quinta Essència, el joc de taula basat en la trilogia El Árbol de las Flores Negras.">
-    <script>!function(){var t=localStorage.getItem('theme-preference');if(t==='dark')document.documentElement.setAttribute('data-theme','dark');else if(t==='light')document.documentElement.setAttribute('data-theme','light');else if(window.matchMedia('(prefers-color-scheme:dark)').matches)document.documentElement.setAttribute('data-theme','dark')}();</script>
+    <meta name="theme-color" content="#F6F0E4">
     <link rel="stylesheet" href="../../assets/css/style.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet"></noscript>
 </head>
 <body class="blog-list-page" data-blog="essencia">
-    <nav class="navbar">
+    <nav class="navbar" aria-label="Navegació principal">
         <div class="nav-container">
             <div class="nav-links">
                 <a href="https://elmarklarfacoses.es">&#8592; Tornar a elmarklarfacoses.es</a>
                 <a href="https://musica.elmarklarfacoses.es/">Blog Banda Sonora</a>
             </div>
-            <button id="theme-toggle" class="theme-toggle" aria-label="Tema: Auto" title="Tema: Auto (clic per canviar)"></button>
-            <span id="theme-label" class="theme-label">Auto</span>
         </div>
     </nav>
 
+    <header class="blog-hero">
+        <div class="blog-hero__inner">
+            <div class="blog-hero__content">
+                <p class="blog-hero__eyebrow">Diari de creació · joc de taula</p>
+                <h1 class="blog-hero__title">La Quinta <span class="blog-hero__title-accent">Essència</span></h1>
+                <p class="blog-hero__lead">Alquímia, elements i monstres. Segueix el procés de creació del joc de taula inspirat en la trilogia <em>El Árbol de las Flores Negras</em>.</p>
+                <div class="blog-hero__actions">
+                    <a class="btn-hero btn-hero--primary" href="#entrades">Llegeix el blog</a>
+                    <a class="btn-hero btn-hero--ghost" href="https://elmarklarfacoses.es">El món de la trilogia</a>
+                </div>
+            </div>
+            <div class="blog-hero__sigil" aria-hidden="true">
+                <svg viewBox="0 0 200 200" focusable="false">
+                    <defs>
+                        <linearGradient id="sigil-fang" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0" stop-color="#9BE15D"/>
+                            <stop offset="0.55" stop-color="#4FA860"/>
+                            <stop offset="1" stop-color="#2A9D8A"/>
+                        </linearGradient>
+                    </defs>
+                    <circle class="sigil-ring" cx="100" cy="100" r="94"/>
+                    <circle class="sigil-ring sigil-ring--inner" cx="100" cy="100" r="62"/>
+                    <path class="sigil-star" d="M100 20 L169.3 140 L30.7 140 Z"/>
+                    <path class="sigil-star" d="M100 180 L169.3 60 L30.7 60 Z"/>
+                    <circle class="sigil-core" cx="100" cy="100" r="5"/>
+                    <circle class="sigil-core-dot" cx="100" cy="100" r="1.6"/>
+
+                    <g class="sigil-node sigil-node--baba" transform="translate(100 20)">
+                        <circle class="sigil-medallion" r="14"/>
+                        <path class="sigil-glyph sigil-glyph--solid" d="M-7 3 C-7 -2 -4 -4 -1 -3 C1 -6 5 -5 5 -1 C8 0 8 5 5 6 C2 8 -4 8 -7 3 Z"/>
+                    </g>
+
+                    <g class="sigil-node sigil-node--foc" transform="translate(169.3 60)">
+                        <circle class="sigil-medallion" r="14"/>
+                        <path class="sigil-glyph sigil-glyph--solid" d="M0 -8 C1.5 -5.5 3 -5 4.5 -2.5 C6 0 5.5 3.5 3 5.5 C1 7 -1 7 -3 5.5 C-5.5 3.5 -6 0 -4.5 -2.5 C-3.5 -4.2 -2 -5 -1.5 -6.5 C-1 -4.5 0 -4 0 -2 C0.8 -3.5 0.8 -6 0 -8 Z"/>
+                    </g>
+
+                    <g class="sigil-node sigil-node--gel" transform="translate(169.3 140)">
+                        <circle class="sigil-medallion" r="14"/>
+                        <path class="sigil-glyph" d="M0 -7 V7 M-6 -3.5 L6 3.5 M-6 3.5 L6 -3.5 M-1.4 -5.2 L0 -6.6 L1.4 -5.2 M-1.4 5.2 L0 6.6 L1.4 5.2 M-4.6 -4.8 L-6 -3.5 L-4.8 -1.9 M4.6 4.8 L6 3.5 L4.8 1.9 M-4.6 4.8 L-6 3.5 L-4.8 1.9 M4.6 -4.8 L6 -3.5 L4.8 -1.9"/>
+                    </g>
+
+                    <g class="sigil-node sigil-node--aigua" transform="translate(100 180)">
+                        <circle class="sigil-medallion" r="14"/>
+                        <path class="sigil-glyph" d="M-7 -1 q3.5 -3.5 7 0 t7 0 M-7 4 q3.5 -3.5 7 0 t7 0"/>
+                    </g>
+
+                    <g class="sigil-node sigil-node--sang" transform="translate(30.7 140)">
+                        <circle class="sigil-medallion" r="14"/>
+                        <path class="sigil-glyph sigil-glyph--solid" d="M0 -8 C3 -3 5.5 0 5.5 3.5 A5.5 5.5 0 0 1 -5.5 3.5 C-5.5 0 -3 -3 0 -8 Z"/>
+                    </g>
+
+                    <g class="sigil-node sigil-node--fang" transform="translate(30.7 60)">
+                        <circle class="sigil-medallion" r="14"/>
+                        <circle class="sigil-glyph" cx="-2.5" cy="2" r="3.4"/>
+                        <circle class="sigil-glyph" cx="2.6" cy="-2.2" r="2.4"/>
+                        <circle class="sigil-glyph" cx="3.4" cy="3.4" r="1.5"/>
+                    </g>
+                </svg>
+            </div>
+        </div>
+        <ul class="element-legend" aria-label="Elements del joc">
+            <li data-element="baba">Baba</li>
+            <li data-element="fang">Fang tòxic</li>
+            <li data-element="sang">Sang</li>
+            <li data-element="aigua">Aigua</li>
+            <li data-element="gel">Gel</li>
+            <li data-element="foc">Foc</li>
+        </ul>
+    </header>
+
     <div class="blog-layout">
-        <aside class="blog-sidebar">
-            <h2 class="sidebar-title">Navegar pel blog</h2>
+        <aside class="blog-sidebar" aria-labelledby="sidebar-title">
+            <h2 class="sidebar-title" id="sidebar-title">Navegar pel blog</h2>
             <div id="blog-nav"></div>
         </aside>
 
-        <main class="blog-main">
+        <main class="blog-main" id="entrades">
             <section class="blog-list-section">
                 <div class="container">
-                    <header>
-                        <h1 class="section-title">La Quinta Essència</h1>
-                        <p class="blog-description">Segueix el desenvolupament del joc de taula inspirat en la trilogia.</p>
+                    <header class="blog-list-header">
+                        <h2 class="section-title">Totes les entrades</h2>
+                        <p class="blog-description">Del procés de creació, les regles i els elements que fan possible La Quinta Essència.</p>
                     </header>
                     <!-- Llista dinàmica d'articles -->
                     <div id="blog-list"></div>
@@ -50,7 +119,6 @@
     </footer>
 
     <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).catch(()=>{})}</script>
-    <script src="../../assets/js/theme.js" defer></script>
     <script src="../../assets/js/blog-data.js" defer></script>
     <script src="../../assets/js/blog-manager.js" defer></script>
     <script>document.addEventListener('DOMContentLoaded',function(){var e=document.getElementById('current-year');e&&(e.textContent=new Date().getFullYear())});</script>

@@ -1,4 +1,64 @@
+import fs from "node:fs";
+import path from "node:path";
 import { DateTime } from "luxon";
+
+const WORDS_PER_MINUTE = 200;
+const IMAGE_WIDTHS = [480, 768, 1200];
+
+function stripTags(html) {
+  return String(html || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+}
+
+function truncate(text, max) {
+  const clean = String(text || "").trim();
+  if (clean.length <= max) return clean;
+  const window = clean.slice(0, max);
+  const sentenceEnd = Math.max(
+    window.lastIndexOf(". "),
+    window.lastIndexOf("! "),
+    window.lastIndexOf("? ")
+  );
+  if (sentenceEnd > max * 0.5) return window.slice(0, sentenceEnd + 1);
+  const lastSpace = window.lastIndexOf(" ");
+  const base = lastSpace > max * 0.6 ? window.slice(0, lastSpace) : window;
+  return base.replace(/[.,;:!?¡¿]+$/, "") + "…";
+}
+
+/* Primera imagen del artículo, normalizada a ruta absoluta del sitio
+   y con las variantes responsive que existan en disco. */
+function firstImage(html) {
+  const match = String(html || "").match(/<img[^>]+src=["']([^"']+)["']/i);
+  if (!match) return null;
+  const asset = match[1].match(/assets\/.+$/);
+  if (!asset) return null;
+  const url = "/" + asset[0];
+  const file = path.join(process.cwd(), url);
+  const ext = path.extname(file);
+  const base = file.slice(0, -ext.length);
+  const urlBase = url.slice(0, -ext.length);
+  const srcset = IMAGE_WIDTHS
+    .filter((w) => fs.existsSync(`${base}-${w}w.webp`))
+    .map((w) => `${urlBase}-${w}w.webp ${w}w`)
+    .join(", ");
+  return { url, srcset };
+}
+
+/* Resumen: front matter si existe, si no el primer párrafo con texto
+   (ignorando los blockquotes, que suelen ser diálogo). */
+function summarize(html, data) {
+  const explicit = data && (data.description || data.resum);
+  if (explicit) return String(explicit);
+  const withoutQuotes = String(html || "").replace(/<blockquote[\s\S]*?<\/blockquote>/gi, " ");
+  const paragraphs = [...withoutQuotes.matchAll(/<p>([\s\S]*?)<\/p>/gi)]
+    .map((m) => stripTags(m[1]));
+  const candidate = paragraphs.find((t) => t.length > 40) || stripTags(withoutQuotes);
+  return truncate(candidate, 200);
+}
+
+function readingMinutes(html) {
+  const words = stripTags(html).split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.round(words / WORDS_PER_MINUTE));
+}
 
 export default function(eleventyConfig) {
   eleventyConfig.setUseGitIgnore(false);
@@ -26,6 +86,7 @@ export default function(eleventyConfig) {
   });
 
   eleventyConfig.addFilter("json", (value) => JSON.stringify(value, null, 4));
+  eleventyConfig.addFilter("readingMinutes", readingMinutes);
 
   eleventyConfig.addFilter("mergeBlogData", (existing, posts, blog) => {
     const generated = (posts || [])
@@ -43,23 +104,17 @@ export default function(eleventyConfig) {
           p.templateContent ||
           (typeof p.content === 'string' ? p.content : '') ||
           '';
-        const plain = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-        const lines = plain.split('. ').filter(Boolean);
-        let resumen = 'Sin resumen';
-        for (const line of lines) {
-          const clean = line.trim();
-          if (clean && clean.length > 10) {
-            resumen = clean.length > 200 ? clean.slice(0, 200) + '...' : clean;
-            break;
-          }
-        }
+        const image = firstImage(html);
         const url = p.url || '';
         return {
           titulo: p.data.title,
           fecha: p.date instanceof Date ? p.date.toISOString().slice(0, 10) : String(p.data.date),
           url,
           categoria: p.data.category || 'General',
-          resumen: resumen,
+          resumen: summarize(html, p.data),
+          imatge: image ? image.url : '',
+          srcset: image ? image.srcset : '',
+          minuts: readingMinutes(html),
         };
       });
 
@@ -83,7 +138,7 @@ export default function(eleventyConfig) {
 
   eleventyConfig.addFilter("readableDate", (dateObj) => {
     const dt = DateTime.fromJSDate(dateObj);
-    const months = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+    const months = ['gener','febrer','març','abril','maig','juny','juliol','agost','setembre','octubre','novembre','desembre'];
     return `${dt.day} de ${months[dt.month - 1]} de ${dt.year}`;
   });
 
@@ -93,6 +148,18 @@ export default function(eleventyConfig) {
 
   eleventyConfig.addFilter("blogBackLink", (blog) => {
     return `/blog/${blog}/`;
+  });
+
+  /* Anterior (més antic) i següent (més nou) respecte de l'article actual. */
+  eleventyConfig.addFilter("prevNext", (collection, url) => {
+    const posts = [...(collection || [])].sort((a, b) => new Date(a.date) - new Date(b.date));
+    const index = posts.findIndex((p) => p.url === url);
+    if (index === -1) return { prev: null, next: null };
+    const brief = (p) => p ? { titulo: p.data.title, url: p.url } : null;
+    return {
+      prev: brief(posts[index - 1]),
+      next: brief(posts[index + 1]),
+    };
   });
 
   eleventyConfig.addTransform("articlePostProcess", (content, outputPath) => {
@@ -105,6 +172,13 @@ export default function(eleventyConfig) {
         t = t.replace(/<em>/g, '<em class="article-em">');
         t = t.replace(/(<a\s)(?![^>]*class=)/g, '$1class="article-link" ');
         t = t.replace(/(<img\s)(?![^>]*class=)/g, '$1class="article-image" ');
+        t = t.replace(/<img /g, '<img loading="lazy" decoding="async" ');
+        // Las leyendas de imagen son cursivas justo después de la imagen,
+        // en el mismo párrafo o en el siguiente
+        t = t.replace(
+          /(<img[^>]*>(?:\s*<\/p>\s*<p>)?\s*)<em class="article-em">([\s\S]*?)<\/em>/g,
+          '$1<span class="article-caption">$2</span>'
+        );
         return open + t + close;
       });
     }
