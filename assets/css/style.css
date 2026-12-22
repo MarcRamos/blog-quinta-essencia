@@ -1589,26 +1589,14 @@ button:focus-visible,
 .sigil-ring {
     fill: none;
     stroke: currentColor;
-    opacity: 0.45;
+    opacity: 0.3;
 }
 
-.sigil-ring--inner {
-    stroke-dasharray: 2 6;
-    opacity: 0.35;
-}
-
-.sigil-star {
+.sigil-spiral {
     fill: none;
     stroke: currentColor;
     stroke-width: 1.2;
-    opacity: 0.5;
-}
-
-.sigil-core {
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.4;
-    opacity: 0.6;
+    opacity: 0.65;
 }
 
 .sigil-core-dot {
