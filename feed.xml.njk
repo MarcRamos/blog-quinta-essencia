@@ -1,0 +1,25 @@
+---
+permalink: /feed.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>La Quinta Essència — Diari de creació</title>
+    <link>https://jocs.elmarklarfacoses.es/blog/essencia/</link>
+    <description>Alquímia, elements i monstres: segueix el procés de creació del joc de taula La Quinta Essència, inspirat en la trilogia El Árbol de las Flores Negras.</description>
+    <language>ca</language>
+    <atom:link href="https://jocs.elmarklarfacoses.es/feed.xml" rel="self" type="application/rss+xml" />
+    {% set entries = blogData.essencia | mergeBlogData(collections.articlePosts, "essencia") %}
+    {% for entry in entries %}
+    <item>
+      <title>{{ entry.titulo | xmlEscape }}</title>
+      <link>https://jocs.elmarklarfacoses.es{{ entry.url | xmlEscape }}</link>
+      <guid isPermaLink="true">https://jocs.elmarklarfacoses.es{{ entry.url | xmlEscape }}</guid>
+      <pubDate>{{ entry.fecha | rssDate }}</pubDate>
+      <description>{{ entry.resumen | xmlEscape }}</description>
+      {% if entry.categoria %}<category>{{ entry.categoria | xmlEscape }}</category>{% endif %}
+    </item>
+    {% endfor %}
+  </channel>
+</rss>

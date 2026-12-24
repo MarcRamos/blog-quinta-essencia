@@ -87,6 +87,18 @@ export default function(eleventyConfig) {
 
   eleventyConfig.addFilter("json", (value) => JSON.stringify(value, null, 4));
   eleventyConfig.addFilter("readingMinutes", readingMinutes);
+  eleventyConfig.addFilter("xmlEscape", (value) =>
+    String(value ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&apos;")
+  );
+  eleventyConfig.addFilter("rssDate", (value) => {
+    const dt = DateTime.fromISO(String(value), { zone: "UTC" });
+    return dt.isValid ? dt.toRFC2822() : "";
+  });
 
   eleventyConfig.addFilter("mergeBlogData", (existing, posts, blog) => {
     const generated = (posts || [])
