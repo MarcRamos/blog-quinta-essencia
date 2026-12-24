@@ -1479,7 +1479,6 @@ button:focus-visible,
 /* ===== HERO DEL BLOG ===== */
 .blog-hero {
     position: relative;
-    overflow: hidden;
     border-bottom: 1px solid var(--border);
     background:
         radial-gradient(680px 320px at 10% 0%, rgb(184 67 26 / 0.09), transparent 70%),
@@ -1570,6 +1569,113 @@ button:focus-visible,
     border-color: var(--accent);
     color: var(--accent);
     transform: translateY(-1px);
+}
+
+/* Botón de suscripción RSS con panel desplegable */
+.rss-subscribe {
+    position: relative;
+}
+
+.btn-hero--rss {
+    gap: 8px;
+    background: var(--surface);
+    border: 1px solid var(--gold-soft);
+    color: var(--gold);
+    cursor: pointer;
+}
+
+.btn-hero--rss:hover,
+.rss-subscribe[open] .btn-hero--rss {
+    border-color: var(--gold);
+    color: var(--gold);
+    transform: translateY(-1px);
+}
+
+.rss-icon {
+    width: 16px;
+    height: 16px;
+    flex: none;
+}
+
+.rss-subscribe > summary {
+    list-style: none;
+}
+
+.rss-subscribe > summary::-webkit-details-marker {
+    display: none;
+}
+
+.rss-subscribe__panel {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    z-index: 20;
+    width: min(360px, calc(100vw - 40px));
+    padding: 16px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    box-shadow: 0 12px 32px var(--shadow);
+}
+
+.rss-subscribe__title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--fg);
+    margin-bottom: 10px;
+}
+
+.rss-subscribe__field {
+    display: flex;
+    gap: 6px;
+}
+
+.rss-subscribe__field input {
+    flex: 1;
+    min-width: 0;
+    padding: 8px 10px;
+    background: var(--control-bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--ink-soft);
+    font-family: inherit;
+    font-size: 0.8rem;
+}
+
+.rss-subscribe__copy {
+    padding: 8px 12px;
+    background: var(--accent);
+    border: 1px solid var(--accent);
+    border-radius: 4px;
+    color: var(--bg);
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.rss-subscribe__copy:hover {
+    background: #5E3785;
+    border-color: #5E3785;
+}
+
+.rss-subscribe__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    margin-top: 12px;
+    font-size: 0.82rem;
+}
+
+.rss-subscribe__links a {
+    color: var(--ink-soft);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.rss-subscribe__links a:hover {
+    color: var(--accent);
 }
 
 /* Segell alquímic del hero */

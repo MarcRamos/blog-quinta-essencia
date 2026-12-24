@@ -30,6 +30,27 @@
                 <div class="blog-hero__actions">
                     <a class="btn-hero btn-hero--primary" href="#entrades">Llegeix el blog</a>
                     <a class="btn-hero btn-hero--ghost" href="https://llibres.elmarklarfacoses.es">El món de la trilogia</a>
+                    <details class="rss-subscribe">
+                        <summary class="btn-hero btn-hero--rss">
+                            <svg class="rss-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                <circle cx="6.2" cy="17.8" r="2.2" fill="currentColor"/>
+                                <path d="M4 10.5a9.5 9.5 0 0 1 9.5 9.5M4 4a16 16 0 0 1 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+                            </svg>
+                            Subscriu-t'hi
+                        </summary>
+                        <div class="rss-subscribe__panel">
+                            <p class="rss-subscribe__title">Segueix el blog amb el teu lector RSS</p>
+                            <div class="rss-subscribe__field">
+                                <input type="text" value="https://jocs.elmarklarfacoses.es/feed.xml" readonly aria-label="URL del feed RSS">
+                                <button type="button" class="rss-subscribe__copy" data-copy-rss>Copia</button>
+                            </div>
+                            <p class="rss-subscribe__links">
+                                <a href="https://www.inoreader.com/?add_feed=https%3A%2F%2Fjocs.elmarklarfacoses.es%2Ffeed.xml" target="_blank" rel="noopener">Inoreader</a>
+                                <a href="https://feedly.com/i/subscription/feed/https%3A%2F%2Fjocs.elmarklarfacoses.es%2Ffeed.xml" target="_blank" rel="noopener">Feedly</a>
+                                <a href="/feed.xml">Veure XML</a>
+                            </p>
+                        </div>
+                    </details>
                 </div>
             </div>
             <div class="blog-hero__sigil" aria-hidden="true">
@@ -119,5 +140,6 @@
     <script src="./assets/js/blog-data.js" defer></script>
     <script src="./assets/js/blog-manager.js" defer></script>
     <script>document.addEventListener('DOMContentLoaded',function(){var e=document.getElementById('current-year');e&&(e.textContent=new Date().getFullYear())});</script>
+    <script>document.querySelectorAll('[data-copy-rss]').forEach(function(b){b.addEventListener('click',function(){var i=b.parentNode.querySelector('input');if(!i)return;var done=function(){b.textContent='Copiat!';setTimeout(function(){b.textContent='Copia'},2000)};if(navigator.clipboard){navigator.clipboard.writeText(i.value).then(done).catch(function(){i.select();document.execCommand('copy');done()})}else{i.select();document.execCommand('copy');done()}})});</script>
 </body>
 </html>
