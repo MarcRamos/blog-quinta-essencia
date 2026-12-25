@@ -1,9 +1,11 @@
 # Blog La Quinta Essència — El Árbol de las Flores Negras
 
-Blog del desenvolupament del joc de taula *La Quinta Essència*, inspirat en la trilogia *El Árbol de las Flores Negras*.
+Blog del desenvolupament del joc de taula *La Quinta Essència*, inspirat en la trilogia *El Árbol de
+las Flores Negras*.
 
 - **Domini previst:** `jocs.elmarklarfacoses.es`
-- **Stack:** lloc estàtic generat amb [Eleventy (11ty)](https://www.11ty.dev/), desplegable a AWS Amplify.
+- **Stack:** lloc estàtic generat amb [Eleventy (11ty)](https://www.11ty.dev/), desplegable a AWS
+  Amplify.
 
 ## Desenvolupament
 
@@ -15,7 +17,8 @@ npm run build # genera _site/
 
 ## Estructura
 
-- `articles/` — entrades del blog en Markdown (front matter: `title`, `date`, `category`, `blog: essencia`)
+- `articles/` — entrades del blog en Markdown (front matter: `title`, `date`, `category`, `blog:
+  essencia`)
 - `templates/` — plantilles Nunjucks/HTML
 - `index.html` — portada del blog
 - `blog/essencia/` — còpia de la portada a la ruta històrica
